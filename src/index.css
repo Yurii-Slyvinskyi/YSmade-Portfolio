@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
+  --color-app-bg: var(--app-bg);
+  --color-app-surface: var(--app-surface);
+  --color-app-surface-muted: var(--app-surface-muted);
+  --color-app-text: var(--app-text);
+  --color-app-muted: var(--app-muted);
+  --color-app-border: var(--app-border);
+  --color-app-accent: var(--app-accent);
+}
+
+:root {
+  --app-bg: #f7f3ea;
+  --app-surface: #fbf8f1;
+  --app-surface-muted: #efe8da;
+  --app-text: #2b2926;
+  --app-muted: #6f675f;
+  --app-border: #ded6c8;
+  --app-accent: #8a5a44;
+  --cursor-glow: rgba(160, 95, 54, 0.3);
+  --cursor-glow-soft: rgba(193, 143, 106, 0.14);
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root.dark {
+  --app-bg: #171717;
+  --app-surface: #202020;
+  --app-surface-muted: #2a2927;
+  --app-text: #ede7dd;
+  --app-muted: #a8a096;
+  --app-border: #3a3733;
+  --app-accent: #c18f6a;
+  --cursor-glow: rgba(193, 143, 106, 0.16);
+  --cursor-glow-soft: rgba(138, 90, 68, 0.1);
+  color-scheme: dark;
+}
+
+html {
+  min-height: 100%;
+  background-color: var(--app-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  min-width: 320px;
+  margin: 0;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+}
+
+#root {
+  min-height: 100%;
+  background-color: var(--app-bg);
+}
+
+.site-header {
+  padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+}
+
+::selection {
+  background: #c15f3c;
+  color: #fbf8f1;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cursor-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  width: 420px;
+  height: 420px;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle, var(--cursor-glow) 0%, var(--cursor-glow-soft) 34%, transparent 68%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-50%, -50%, 0);
+  transition: opacity 240ms ease;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 767px), (pointer: coarse), (hover: none) {
+  .cursor-glow {
+    display: none;
+  }
+}
